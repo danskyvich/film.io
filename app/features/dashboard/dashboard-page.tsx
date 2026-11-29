@@ -123,7 +123,7 @@ export default function DashboardPage({user, trending, recommendations, topRated
                           />
                         )}
                         <div className="flex w-full h-full bg-linear-180 from-transparent to-black/90 absolute inset-0 pointer-events-none">
-                          <p className="text-sm font-sans self-end p-2">
+                          <p className="text-[0.7rem] sm:text-sm font-sans self-end p-2">
                             {movie.title}
                           </p>
                         </div>

@@ -333,3 +333,17 @@ export const retrieveMovieCast = async (movie_id: number): Promise<{ success: fa
     }
 }
 
+export const retrieveMovieCredits = async(movie_id: number) => {
+    const user = (await getUser())?.user;
+    const user_id = user?.sub;
+
+    if (!user_id) return [];
+
+    try {
+        
+    } catch (err) {
+        console.error("retrieveMovieCredits failed: ", err);
+        return;
+    }
+}
+

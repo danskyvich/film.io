@@ -1,7 +1,7 @@
 "use client"
 
 import { MovieFull, MoviePerson, Rating } from "@/types";
-import { ArrowUpRight, ChevronRight, Star } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Info, Star } from "lucide-react";
 import Image from "next/image";
 import WatchlistButton from "../../watchlist/components/watchlist-button";
 import { useEffect, useOptimistic, useTransition } from "react";
@@ -153,17 +153,21 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
           <section className="flex flex-col w-full min-h-fit mt-5">
             {/* Header */}
             <div className="flex w-full justify-between items-center">
-              <h2 className="text-white/75 font-semibold font-sans text-xl">
-                Movie information
-              </h2>
+              <div className="flex w-full gap-3 items-center">
+                <Info size={18} className="min-w-fit text-white/75"/>
+                <h2 className="text-white/75 font-semibold font-sans text-xl">
+                  Movie information
+                </h2>
+              </div>
               {movie.homepage !== null && (
                 <Link
+                  role="button"
                   href={movie.homepage}
-                  className="text-sm block flex items-center justify-center gap-1 hover:bg-slate-200/10 py-2 px-3 rounded-xl"
+                  className="text-sm block flex text-white/50 hover:text-white/90 items-center justify-center gap-1 hover:bg-slate-200/10 py-2 px-3 min-w-fit rounded-xl duration-100 transition-all"
                   target="_blank"
                   rel="noreferrer noopener"
                 >
-                  <p>Visit homepage</p>
+                  <p className="line-clamp-1">Visit homepage</p>
                   <ChevronRight size={18} className="" />
                 </Link>
               )}
@@ -212,11 +216,20 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
 
             {/* Cast */}
             <div className="flex w-full flex-col min-h-fit my-5 border border-white/25 rounded-md p-3">
-              <h2 className="font-sans text-sm md:text-lg font-semibold">
-                Cast
-              </h2>
+              <div className="flex min-w-full items-center justify-between">
+                <h2 className="font-sans text-sm md:text-lg font-semibold">
+                  Cast
+                </h2>
+                <Button
+                  onPress={() => ""}
+                  className="text-sm items-center justify-center text-white/50 hover:bg-slate-200/10 py-2 px-3 cursor-pointer rounded-xl hover:text-white font-light"
+                >
+                  <p className="inline">Credits</p>
+                  <ChevronRight size={18} className="min-w-fit inline" />
+                </Button>
+              </div>
 
-              <div className="flex w-full h-full gap-5">
+              <div className="flex w-full h-full gap-2">
                 {cast.map((person) => (
                   <div
                     className="relative w-full h-full rounded-xl"
@@ -224,7 +237,7 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
                   >
                     {person.profile_path !== null && (
                       <div className="flex flex-col w-full overflow-x-auto gap-1 mt-3 pb-2">
-                        <div className="relative aspect-2/3 w-full overflow-hidden rounded-xl">
+                        <div className="relative aspect-2/3 w-full overflow-hidden rounded-lg">
                           <Image
                             src={person.profile_path!}
                             alt={`${person.name}'s portrait`}
@@ -232,7 +245,9 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
                             className="object-cover"
                           />
                         </div>
-                        <h3 className="flex h-full text-sm wrap-normal">{person.name}</h3>
+                        <h3 className="flex h-full text-sm wrap-normal">
+                          {person.name}
+                        </h3>
                       </div>
                     )}
                   </div>
@@ -242,7 +257,7 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
           </section>
 
           {user ? (
-            <div className="flex flex-col border border-yellow-400/25 rounded-xl sm:flex-row p-2 gap-3 w-full h-fit">
+            <div className="flex flex-col rounded-xl sm:flex-row gap-3 w-full h-fit">
               <WatchlistButton
                 state={optimistic}
                 disabled={isPending}
