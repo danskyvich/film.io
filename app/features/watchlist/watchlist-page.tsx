@@ -83,7 +83,7 @@ export default function WatchListPage({
             <BrowseMoviesButton />
           </div>
         ) : (
-          <article className="grid grid-cols-3 gap-x-3 gap-y-3 w-full h-full">
+          <article className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-3 w-full h-full">
             {newMovies.map((movie) => (
               <Link
                 href={`/dashboard/${movie.id}`}

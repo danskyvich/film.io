@@ -8,7 +8,7 @@ import {
   deleteMovieFromWatchlist,
 } from "@/app/features/watchlist/actions";
 import WatchlistButton from "@/app/features/watchlist/components/watchlist-button";
-import { MovieItem, MoviePerson, Rating } from "@/types";
+import { MovieItem, Rating } from "@/types";
 import { ArrowUpRight, X } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
