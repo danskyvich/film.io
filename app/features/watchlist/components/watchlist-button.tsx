@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 import { Check, Loader2, Tv } from "lucide-react";
 
 interface WatchlistButton {
@@ -6,6 +7,7 @@ interface WatchlistButton {
   onClick: () => void;
   disabled: boolean;
   className?: string;
+  textClassName?: string;
 }
 
 export default function WatchlistButton({
@@ -13,6 +15,7 @@ export default function WatchlistButton({
   onClick,
   disabled,
   className,
+  textClassName,
 }: WatchlistButton) {
   return (
     <Button
@@ -28,7 +31,7 @@ export default function WatchlistButton({
       ) : (
         <Tv size={18} className="min-w-3 h-auto" />
       )}
-      <p className="hidden sm:inline">
+      <p className={cn("inline", textClassName)}>
         {disabled ? "Saving..." : state ? "In watchlist" : "Add to watchlist"}
       </p>
     </Button>

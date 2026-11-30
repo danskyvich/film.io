@@ -4,12 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Check, Loader2, Star, ThumbsUp, Trash } from "lucide-react";
 import { Dialog, DialogTrigger, DialogHeader, DialogFooter, DialogTitle } from "@/components/ui/dialog";
 import { useState } from "react";
+import { cn } from "cn";
 
 interface RatingsButtonProps {
     state: boolean,
     onConfirm: (rating: number) => Promise<{ success: boolean }>;
     onRemove: () => Promise<{success: boolean}>;
     className?: string;
+    textClassName?: string;
     disabled: boolean;
     isRated: boolean;
     rating: number;
@@ -18,6 +20,7 @@ interface RatingsButtonProps {
 export default function RatingsButton({
   state,
   className,
+  textClassName,
   onConfirm,
   disabled,
   onRemove,
@@ -87,7 +90,7 @@ export default function RatingsButton({
         className={`${className} ${triggerColors} border border-yellow-400 cursor-pointer active:bg-yellow-400 active:text-black`}
       >
         {state ? <Check size={18} /> : <ThumbsUp size={18} />}
-        <span className="hidden sm:inline">{state ? "Rated" : "Rate this movie"}</span>
+        <span className={cn("inline", textClassName)}>{state ? "Rated" : "Rate this movie"}</span>
       </Button>
 
       <Dialog

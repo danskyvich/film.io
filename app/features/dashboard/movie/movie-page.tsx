@@ -154,8 +154,11 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
             {/* Header */}
             <div className="flex w-full justify-between items-center">
               <div className="flex w-full gap-3 items-center">
-                <Info size={18} className="min-w-fit text-white/75"/>
-                <h2 className="text-white/75 font-semibold font-sans text-xl">
+                <Info
+                  size={18}
+                  className="min-w-fit text-white/75 hidden sm:inline"
+                />
+                <h2 className="text-white/75 font-semibold font-sans text-lg sm:text-xl">
                   Movie information
                 </h2>
               </div>
@@ -179,7 +182,7 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
                 Production companies
               </h2>
 
-              <div className="grid grid-cols-2 lg:grid-cols-3 w-full h-fit gap-3 mt-3">
+              <div className="grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-3 w-full h-fit gap-3 mt-3">
                 {movie.production_companies.map((company) => {
                   console.log(company.logo_path);
                   return (
@@ -222,36 +225,33 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
                 </h2>
                 <Button
                   onPress={() => ""}
-                  className="text-sm items-center justify-center text-white/50 hover:bg-slate-200/10 py-2 px-3 cursor-pointer rounded-xl hover:text-white font-light"
+                  className="hidden text-sm items-center justify-center text-white/50 hover:bg-slate-200/10 py-2 px-3 cursor-pointer rounded-xl hover:text-white font-light"
                 >
                   <p className="inline">Credits</p>
                   <ChevronRight size={18} className="min-w-fit inline" />
                 </Button>
               </div>
 
-              <div className="flex w-full h-full gap-2">
-                {cast.map((person) => (
-                  <div
-                    className="relative w-full h-full rounded-xl"
-                    key={person.id}
-                  >
-                    {person.profile_path !== null && (
-                      <div className="flex flex-col w-full overflow-x-auto gap-1 mt-3 pb-2">
-                        <div className="relative aspect-2/3 w-full overflow-hidden rounded-lg">
-                          <Image
-                            src={person.profile_path!}
-                            alt={`${person.name}'s portrait`}
-                            fill
-                            className="object-cover"
-                          />
-                        </div>
-                        <h3 className="flex h-full text-sm wrap-normal">
-                          {person.name}
-                        </h3>
+              <div className="flex w-full min-w-0 gap-2 overflow-x-auto">
+                {cast
+                  .filter((person) => person.profile_path !== null)
+                  .map((person) => (
+                    <div
+                      className="flex flex-col shrink-0 w-30 sm:w-44 gap-1 mt-3 pb-2"
+                      key={person.id}
+                    >
+                      <div className="relative aspect-2/3 w-full rounded-xl overflow-hidden">
+                        <Image
+                          src={person.profile_path!}
+                          alt={`${person.name}'s portrait`}
+                          fill
+                          sizes="(min-width: 640px) 155px, 144px"
+                          className="object-cover"
+                        />
                       </div>
-                    )}
-                  </div>
-                ))}
+                      <h3 className="text-sm wrap-break-word">{person.name}</h3>
+                    </div>
+                  ))}
               </div>
             </div>
           </section>

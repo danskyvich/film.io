@@ -196,6 +196,7 @@ export default function MovieModal({
                   onClick={handleWatchlistToggle}
                   disabled={isPending}
                   className="w-fit"
+                  textClassName="hidden sm:inline"
                 />
 
                 {/* Rating button */}
@@ -206,6 +207,7 @@ export default function MovieModal({
                   disabled={isPending}
                   onConfirm={handleAddRating}
                   onRemove={handleRemoveRating}
+                  textClassName="hidden sm:inline"
                 />
                 <a
                   href={`/dashboard/${movie.id}`}
