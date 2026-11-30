@@ -28,7 +28,7 @@ export default function WatchlistButton({
       ) : (
         <Tv size={18} className="min-w-3 h-auto" />
       )}
-      <p>
+      <p className="hidden sm:inline">
         {disabled ? "Saving..." : state ? "In watchlist" : "Add to watchlist"}
       </p>
     </Button>

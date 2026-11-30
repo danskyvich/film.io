@@ -115,20 +115,21 @@ export default function MovieModal({
         className="flex w-120 md:w-150 flex-col gap-3 rounded-lg border border-white/35 bg-black p-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex w-full h-fit rounded-l gap-5">
-          <div className="relative aspect-2/3 flex w-55">
-            <div className="bg-linear-180 from-transparent to-black/55 z-50 w-full h-full" />
+        <div className="flex flex-col sm:flex-row w-full h-fit rounded-l gap-5">
+          <div className="relative w-full h-80 sm:h-auto sm:w-55 sm:aspect-2/3">
             <Image
               src={movie.poster_path!}
               alt={movie.title}
               fill
-              className="object-cover w-full"
+              className="object-cover"
+              sizes="(min-width: 640px) 220px, 100vw"
             />
+            <div className="absolute inset-0 z-10 bg-linear-180 from-transparent to-black/55" />
           </div>
 
           <div className="flex flex-col w-full h-full">
             <div className="flex w-full justify-between items-center">
-              <h1 className="text-2xl font-sans font-semibold text-white">
+              <h1 className="text-lg sm:text-xl md:text-2xl font-sans font-semibold text-white">
                 {movie.title}
               </h1>
               <button type="button" aria-label="Close">
@@ -141,11 +142,11 @@ export default function MovieModal({
               </button>
             </div>
 
-            <div className="flex gap-3 mt-1 items-center overflow-x-auto overflow-y-hidden">
+            <div className="flex gap-1 sm:gap-3 mt-1 items-center overflow-x-auto overflow-y-hidden">
               {movie.genres?.length !== 0 &&
                 movie.genres?.map((genre) => (
                   <p
-                    className="border font-semibold px-2 shadow-md py-1 text-sm rounded-sm bg-yellow-400 text-black"
+                    className="border font-semibold px-1 sm:px-2 shadow-md py-1 text-[0.75rem] sm:text-sm line-clamp-1 rounded-sm bg-yellow-400 text-black"
                     key={genre}
                   >
                     {genre}
@@ -153,36 +154,40 @@ export default function MovieModal({
                 ))}
             </div>
 
-            <p className="text-md text-white/95 mt-3">{movie.overview}</p>
+            <p className="text-[0.75rem] sm:text-sm text-white/95 mt-3">
+              {movie.overview}
+            </p>
           </div>
         </div>
 
         {/* Votes, Rating, Language, Release_date */}
         <div className="flex flex-col w-full h-fit">
-          <div className="flex gap-2 w-full border-y border-slate-600/75 my-2 py-1 tracking-tight">
+          <div className="flex flex-row gap-2 w-full border-y border-slate-600/75 my-2 py-1 tracking-tight items-center justify-center">
             <p className="font-semibold text-sm">
-              Votes: <span className="font-light">{movie.vote_count}</span>
+              <span className="hidden sm:inline">Votes:</span>
+              <span className="font-light inline">{movie.vote_count}</span>
             </p>
-            •
+            <p>•</p>
             <p className="font-semibold text-sm">
-              Rating:{" "}
-              <span className="font-light">
+              <span className="hidden sm:inline">Rating:</span>
+              <span className="font-light inline">
                 {Math.floor(movie.vote_average)}/10
               </span>
             </p>
-            •
+            <p>•</p>
             <p className="font-semibold text-sm">
-              Language:{" "}
-              <span className="font-light uppercase">
+              <span className="hidden sm:inline">Language: </span>
+              <span className="font-light uppercase inline">
                 {movie.original_language}
               </span>
             </p>
-            •
+            <p>•</p>
             <p className="font-semibold text-sm">
-              Release: <span className="font-light">{movie.release_date}</span>
+              <span className="hidden sm:inline">Release: </span>
+              <span className="font-light inline">{movie.release_date}</span>
             </p>
           </div>
-          <div className="flex w-full h-fit gap-4 items-center">
+          <div className="flex w-full h-fit gap-1 sm:gap-2 md:gap-3 lg:gap-4 items-center">
             {action === "logged-in" ? (
               <>
                 {/* Add to watchlist */}
@@ -190,6 +195,7 @@ export default function MovieModal({
                   state={optimisticWatchlist}
                   onClick={handleWatchlistToggle}
                   disabled={isPending}
+                  className="w-fit"
                 />
 
                 {/* Rating button */}
@@ -206,7 +212,7 @@ export default function MovieModal({
                   className="flex text-sm text-yellow-400 border border-yellow-400 rounded-2xl px-3 py-2 hover:bg-yellow-400/25 hover:text-yellow-400 active:bg-yellow-400 active:text-black cursor-pointer transition-all duration-100"
                 >
                   <ArrowUpRight size={18} className="h-auto" />
-                  Visit movie page
+                  <span className="hidden sm:inline">Visit movie page</span>
                 </a>
               </>
             ) : (
@@ -215,7 +221,7 @@ export default function MovieModal({
                 className="flex text-sm text-yellow-400 border border-yellow-400 rounded-2xl px-3 py-2 hover:bg-yellow-400/25 active:bg-yellow-400 hover:text-yellow-400 active:text-black cursor-pointer transition-all duration-100"
               >
                 <ArrowUpRight size={18} className="h-auto" />
-                Visit movie page
+                <span className="hidden sm:inline line-clamp-1">Visit movie page</span>
               </a>
             )}
           </div>

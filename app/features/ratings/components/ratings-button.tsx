@@ -87,7 +87,7 @@ export default function RatingsButton({
         className={`${className} ${triggerColors} border border-yellow-400 cursor-pointer active:bg-yellow-400 active:text-black`}
       >
         {state ? <Check size={18} /> : <ThumbsUp size={18} />}
-        <span>{state ? "Rated" : "Rate this movie"}</span>
+        <span className="hidden sm:inline">{state ? "Rated" : "Rate this movie"}</span>
       </Button>
 
       <Dialog
