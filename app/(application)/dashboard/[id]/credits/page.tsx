@@ -1,8 +1,7 @@
 "use server"
 
 import CreditsPage from "@/app/features/dashboard/movie/credits-page";
-import { SearchParams } from "next/dist/server/request/search-params";
-import { notFound, useParams } from "next/navigation";
+import { notFound } from "next/navigation";
 
 export default async function CreditsFetch({ params}: {params: Promise<{ id: string }>; }) {
 
