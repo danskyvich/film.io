@@ -1,8 +1,9 @@
 "use server"
 
 import CreditsPage from "@/app/features/dashboard/movie/credits-page";
-import { SearchParams } from "next/dist/server/request/search-params";
-import { notFound, useParams } from "next/navigation";
+import { retrieveMovieCredits } from "@/app/features/dashboard/queries";
+import { CrewRow } from "@/types";
+import { notFound } from "next/navigation";
 
 export default async function CreditsFetch({ params}: {params: Promise<{ id: string }>; }) {
 
@@ -12,5 +13,17 @@ export default async function CreditsFetch({ params}: {params: Promise<{ id: str
 
     if (!Number.isInteger(cleanedId) || cleanedId <= 0) notFound();
 
-    return <CreditsPage/>
+    // fetch cast and crew
+    const response = await retrieveMovieCredits(cleanedId);
+
+    if (!response.success) {
+        throw new Error(response.error);
+    } 
+
+    const orderedCrewByDepartment: Record<string, CrewRow[]> = {};
+    for (const crew of response.crewData) {
+      (orderedCrewByDepartment[crew.department] ??= []).push(crew);
+    }
+
+    return <CreditsPage cast={response.castData} crew={orderedCrewByDepartment} movieName={response.movieName}/>
 }

@@ -1,7 +1,7 @@
 "use client"
 
 import { MovieFull, MoviePerson, Rating } from "@/types";
-import { ArrowUpRight, ChevronRight, Info, Star } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Eye, Info, Star } from "lucide-react";
 import Image from "next/image";
 import WatchlistButton from "../../watchlist/components/watchlist-button";
 import { useEffect, useOptimistic, useTransition } from "react";
@@ -116,7 +116,8 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
                     {movie.title}
                   </h1>
                   <div className="flex w-fit text-sm text-white/50 font-semibold font-sans gap-3">
-                    <p>{movie.release_date}</p>•<p>{movie.origin_country}</p>•
+                    <p>{movie.release_date}</p>•
+                    <p>{movie.origin_country.join("|")}</p>
                     <p>{movie.runtime} mins</p>
                   </div>
                 </div>
@@ -258,6 +259,11 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
 
           {user ? (
             <div className="flex flex-col rounded-xl sm:flex-row gap-3 w-full h-fit">
+              <Link href={`${movie.id}/credits`} className="flex w-fit px-3 gap-3 items-center justify-center border border-yellow-400 rounded-3xl bg-transparent text-yellow-400 text-[0.9rem] font-sans hover:bg-yellow-300/25 active:bg-yellow-400 active:text-black transition-all duration-100">
+                <Eye size={18} className="max-w-fit h-auto"/>
+                <p>View credits</p>
+              </Link>
+
               <WatchlistButton
                 state={optimistic}
                 disabled={isPending}
