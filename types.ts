@@ -119,6 +119,16 @@ export const FEATURED = [
         department: string,
    }
 
+   export type CastFull = Person & Cast & {
+    credit_id: string,
+    profile_path: string | null,
+    cast_id: number,
+   }
+   export type CrewFull = Person & Crew & {
+    credit_id: string,
+    profile_path: string | null,
+   }
+
    export type CastRow = Omit<Cast, "gender">
    export type CrewRow = Omit<Crew, "profile_path" | "gender">
    export type OrderedCrew = Record<string, Omit<CrewRow, "department">[]>;

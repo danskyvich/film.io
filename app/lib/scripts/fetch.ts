@@ -1,4 +1,4 @@
-import { MovieCredits, TMDBSeedScript } from "@/types";
+import { CastFull, CrewFull, MovieCredits, TMDBSeedScript } from "@/types";
 import { neon } from "@neondatabase/serverless"
 
 const tmdb_access_token = process.env.TMDB_ACCESS_TOKEN;
@@ -129,7 +129,7 @@ async function upsertMovie(movie: TMDBSeedScript) {
     };
 
     // INSERT casts
-    const casts = movieCredits.data.cast;
+    const casts = movieCredits.data.cast as CastFull[];
 
     for (const cast of casts) {
         await sql.transaction([ 
@@ -155,7 +155,7 @@ async function upsertMovie(movie: TMDBSeedScript) {
     };
 
     // INSERT crews
-    const crews = movieCredits.data.crew;
+    const crews = movieCredits.data.crew as CrewFull[];
 
     for (const crew of crews) {
         await sql.transaction([ 
