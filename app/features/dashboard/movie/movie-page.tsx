@@ -237,34 +237,35 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
 
               <Carousel className="flex w-full min-w-0 gap-2 overflow-x-auto">
                 <CarouselContent>
-                  {cast
-                    .map((person) => (
-                      <CarouselItem
-                        className="basis-40 min-[500px]:basis-42.75"
-                        key={person.id}
-                      >
-                        <div className="relative aspect-2/3 w-full rounded-xl">
-                          {
-                            <Image
-                              src={!person.profile_path || person.profile_path.endsWith("null") ? "/no_image_available.svg" : person.profile_path}
-                              alt={`${person.name}'s portrait`}
-                              fill
-                              sizes="(min-width: 500px) 155px, 144px"
-                              className="object-cover"
-                              onError={(e) => {
-                                 e.currentTarget.onerror = null;
-                                 e.currentTarget.srcset = "";
-                                 e.currentTarget.src="/no_image_available.svg"
-                                }
-                              }
-                            />
-                          }
-                        </div>
-                        <h3 className="text-sm wrap-break-word">
-                          {person.name}
-                        </h3>
-                      </CarouselItem>
-                    ))}
+                  {cast.map((person) => (
+                    <CarouselItem
+                      className="basis-40 min-[500px]:basis-42.75"
+                      key={person.id}
+                    >
+                      <div className="relative aspect-2/3 w-full rounded-xl">
+                        {
+                          <Image
+                            src={
+                              !person.profile_path ||
+                              person.profile_path.endsWith("null")
+                                ? "/no_image_available.svg"
+                                : person.profile_path
+                            }
+                            alt={`${person.name}'s portrait`}
+                            fill
+                            sizes="(min-width: 500px) 155px, 144px"
+                            className="object-cover"
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.srcset = "";
+                              e.currentTarget.src = "/no_image_available.svg";
+                            }}
+                          />
+                        }
+                      </div>
+                      <h3 className="text-sm wrap-break-word">{person.name}</h3>
+                    </CarouselItem>
+                  ))}
                 </CarouselContent>
               </Carousel>
             </div>
@@ -272,13 +273,12 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
 
           {user ? (
             <div className="flex flex-col rounded-xl sm:flex-row gap-3 w-full h-fit">
-              <Link
-                href={`${movie.id}/credits`}
-                className="flex w-fit px-3 gap-3 items-center justify-center border border-yellow-400 rounded-3xl bg-transparent text-yellow-400 text-[0.9rem] font-sans hover:bg-yellow-300/25 active:bg-yellow-400 active:text-black transition-all duration-100"
-              >
-                <Eye size={18} className="max-w-fit h-auto" />
-                <p>View credits</p>
-              </Link>
+              <Button className="text-yellow-400 border border-yellow-400 items-center justify-center hover:bg-yellow-400/25 cursor-pointer active:bg-yellow-400 active:text-black">
+                <Link href={`${movie.id}/credits`} className="items-center justify-center flex gap-2">
+                  <Eye size={18} className="max-w-fit h-auto" />
+                  <p>View credits</p>
+                </Link>
+              </Button>
 
               <WatchlistButton
                 state={optimistic}
