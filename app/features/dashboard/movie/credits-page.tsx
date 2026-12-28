@@ -3,6 +3,7 @@
 import { CastRow, OrderedCrew } from "@/types"
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 interface CreditsPageProps {
     crew: OrderedCrew,
@@ -11,6 +12,11 @@ interface CreditsPageProps {
 }
 
 export default function CreditsPage({crew, cast, movieName}: CreditsPageProps) {
+
+  useEffect(() => {
+    document.title = movieName + " | credits"
+  }, [movieName])
+
     const router = useRouter();
     return (
       <section className="flex flex-col w-full h-screen items-center py-30 text-xl overflow-x-hidden overflow-y-auto px-[5%] md:px-[10%] lg:px-[30%]">
