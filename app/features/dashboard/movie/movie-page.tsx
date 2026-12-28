@@ -246,7 +246,7 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
                         <div className="relative aspect-2/3 w-full rounded-xl">
                           {
                             <Image
-                              src={!person.profile_path || person.profile_path.endsWith(null) ? "/no_image_available.svg" : person.profile_path}
+                              src={!person.profile_path || person.profile_path.endsWith("null") ? "/no_image_available.svg" : person.profile_path}
                               alt={`${person.name}'s portrait`}
                               fill
                               sizes="(min-width: 500px) 155px, 144px"
