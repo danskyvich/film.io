@@ -72,10 +72,9 @@ export default function RatingsButton({
     if (success) setOpen(false);
   };
 
-  // One color source per button; children inherit via currentColor
   const triggerColors = state
     ? "bg-yellow-400 text-black hover:bg-yellow-400/75"
-    : "bg-transparent text-yellow-400 hover:bg-yellow-400/75 hover:text-black";
+    : "bg-transparent text-yellow-400 hover:bg-yellow-400/25";
 
   const confirmColors = state
     ? "bg-yellow-400 text-black hover:bg-yellow-400/75"

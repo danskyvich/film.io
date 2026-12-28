@@ -2,6 +2,8 @@
 
 A movie discovery web app. Users sign up, go through a short onboarding (favorite genres, then favorite films), and land on a dashboard with trending, top rated, per-genre, and personalized recommendation rows.
 
+Note: The Film.io recommender [engine](https://github.com/danskyvich/film.io-recommender-system) might take time to load. You can check this [link](https://film-io-recommender-system.onrender.com/health) to see if the API works. 
+
 ## Features
 
 - **Authentication** with per-user sessions

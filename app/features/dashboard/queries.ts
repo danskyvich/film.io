@@ -1,6 +1,6 @@
 import { getUser } from "@/app/lib/auth/get-user";
 import { sql } from "@/app/lib/db"
-import { AggregatedGenres, MovieFull, MovieItem, MoviePerson, Person, RecommendedFilm, TMDBImageSizes } from "@/types";
+import { AggregatedGenres, Cast, CastRow, Crew, CrewRow, MovieFull, MovieItem, MoviePerson, Person, RecommendedFilm, TMDBImageSizes } from "@/types";
 import { cacheLife, cacheTag, revalidatePath } from "next/cache";
 import { cache } from "react";
 import "server-only";
@@ -322,28 +322,56 @@ export const retrieveMovieCast = async (movie_id: number): Promise<{ success: fa
         JOIN people ON people.id = c.person_id
         WHERE c.movie_id = ${movie_id}
         ORDER BY c."order"
-        LIMIT 5
         `;
-        if (!response) return { success: false, error: `Cast retrieval for movie ${movie_id} failed`};
-        console.log(response);
         return { success: true, data: addProfileUrlToBatch({ people: response as Person[], size: "w500"}) }
     } catch (err) {
         console.error(`retrieveMovieCast failed for movie: ${movie_id}` + err);
-        return { success: false, error: `"retrieveMovieCast failed` + err }
+        return { success: false, error: `retrieveMovieCast failed` + err }
     }
 }
 
-export const retrieveMovieCredits = async(movie_id: number) => {
-    const user = (await getUser())?.user;
-    const user_id = user?.sub;
-
-    if (!user_id) return [];
-
+export const retrieveMovieCredits = async (movie_id: number): Promise<{ success: false, error: string} | {success: true, crewData: CrewRow[], castData: CastRow[], movieName: string }> => {
     try {
-        
+        const [movieName, creditsCast, creditsCrew] = await sql.transaction([
+            sql `
+                SELECT m.title 
+                FROM movies m
+                WHERE m.id = ${movie_id}
+            `,
+            sql `
+                SELECT
+                    people.name,
+                    people.id,
+                    c.character,
+                    c.order
+                FROM "cast" c
+                JOIN people ON people.id = c.person_id
+                WHERE c.movie_id = ${movie_id}
+                ORDER BY c.order
+            `,
+            sql `
+                SELECT
+                    people.name,
+                    people.id,
+                    c.job,
+                    c.department
+                FROM crew c
+                JOIN people ON people.id = c.person_id
+                WHERE c.movie_id = ${movie_id}
+                ORDER BY c.department, people.name
+            `   
+        ]);
+
+      return {
+        success: true,
+        movieName: movieName[0].title as string,
+        castData: creditsCast as CastRow[],
+        crewData: creditsCrew as CrewRow[],
+    }
+
     } catch (err) {
-        console.error("retrieveMovieCredits failed: ", err);
-        return;
+        console.error(`retrieveMovieCredits failed for movie: ${movie_id}` + err);
+        return { success: false, error: `retrieveMovieCredits failed` + err };
     }
 }
 

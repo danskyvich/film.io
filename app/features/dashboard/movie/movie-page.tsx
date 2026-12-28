@@ -1,7 +1,7 @@
 "use client"
 
 import { MovieFull, MoviePerson, Rating } from "@/types";
-import { ArrowUpRight, ChevronRight, Info, Star } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Eye, Info, Star } from "lucide-react";
 import Image from "next/image";
 import WatchlistButton from "../../watchlist/components/watchlist-button";
 import { useEffect, useOptimistic, useTransition } from "react";
@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { redirect } from "next/navigation";
 import { addRating, deleteRating } from "../../ratings/actions";
 import Link from "next/link"
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Sriracha } from "next/font/google";
 
 interface MoviePageProps {
   movie: MovieFull;
@@ -116,7 +118,8 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
                     {movie.title}
                   </h1>
                   <div className="flex w-fit text-sm text-white/50 font-semibold font-sans gap-3">
-                    <p>{movie.release_date}</p>•<p>{movie.origin_country}</p>•
+                    <p>{movie.release_date}</p>•
+                    <p>{movie.origin_country.join("|")}</p>
                     <p>{movie.runtime} mins</p>
                   </div>
                 </div>
@@ -232,32 +235,51 @@ export default function MoviePage({movie, cast, rating, inWatchlist, user, inRat
                 </Button>
               </div>
 
-              <div className="flex w-full min-w-0 gap-2 overflow-x-auto">
-                {cast
-                  .filter((person) => person.profile_path !== null)
-                  .map((person) => (
-                    <div
-                      className="flex flex-col shrink-0 w-30 sm:w-44 gap-1 mt-3 pb-2"
-                      key={person.id}
-                    >
-                      <div className="relative aspect-2/3 w-full rounded-xl overflow-hidden">
-                        <Image
-                          src={person.profile_path!}
-                          alt={`${person.name}'s portrait`}
-                          fill
-                          sizes="(min-width: 640px) 155px, 144px"
-                          className="object-cover"
-                        />
-                      </div>
-                      <h3 className="text-sm wrap-break-word">{person.name}</h3>
-                    </div>
-                  ))}
-              </div>
+              <Carousel className="flex w-full min-w-0 gap-2 overflow-x-auto">
+                <CarouselContent>
+                  {cast
+                    .map((person) => (
+                      <CarouselItem
+                        className="basis-40 min-[500px]:basis-42.75"
+                        key={person.id}
+                      >
+                        <div className="relative aspect-2/3 w-full rounded-xl">
+                          {
+                            <Image
+                              src={!person.profile_path || person.profile_path.endsWith("null") ? "/no_image_available.svg" : person.profile_path}
+                              alt={`${person.name}'s portrait`}
+                              fill
+                              sizes="(min-width: 500px) 155px, 144px"
+                              className="object-cover"
+                              onError={(e) => {
+                                 e.currentTarget.onerror = null;
+                                 e.currentTarget.srcset = "";
+                                 e.currentTarget.src="/no_image_available.svg"
+                                }
+                              }
+                            />
+                          }
+                        </div>
+                        <h3 className="text-sm wrap-break-word">
+                          {person.name}
+                        </h3>
+                      </CarouselItem>
+                    ))}
+                </CarouselContent>
+              </Carousel>
             </div>
           </section>
 
           {user ? (
             <div className="flex flex-col rounded-xl sm:flex-row gap-3 w-full h-fit">
+              <Link
+                href={`${movie.id}/credits`}
+                className="flex w-fit px-3 gap-3 items-center justify-center border border-yellow-400 rounded-3xl bg-transparent text-yellow-400 text-[0.9rem] font-sans hover:bg-yellow-300/25 active:bg-yellow-400 active:text-black transition-all duration-100"
+              >
+                <Eye size={18} className="max-w-fit h-auto" />
+                <p>View credits</p>
+              </Link>
+
               <WatchlistButton
                 state={optimistic}
                 disabled={isPending}

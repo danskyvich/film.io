@@ -109,24 +109,27 @@ export const FEATURED = [
     gender: number,
    }
 
-   export type Cast = Person & {
-        credit_id: string,
-        cast_id: string,
+   export type Cast = Omit<Person, "profile_path"> & {
         character: string,
         order: number
    }
 
-   export type Crew = Person & {
-        credit_id: string,
+   export type Crew = Omit<Person, "profile_path"> & {
         job: string,
         department: string,
    }
 
+   export type CastRow = Omit<Cast, "gender">
+   export type CrewRow = Omit<Crew, "profile_path" | "gender">
+   export type OrderedCrew = Record<string, Omit<CrewRow, "department">[]>;
+   
    export type MovieCredits = {
     id: number,
     cast: Cast[],
     crew: Crew[],
    }
 
-   // CAST and CREW
+   // CAST and CREW combined
    export type MoviePerson = Omit<Person, "gender"> 
+
+   
